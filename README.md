@@ -2,6 +2,8 @@
 
 Welcome to BlockHunt, a fun and engaging minigame for Minecraft! 
 
+TODO: Fix solid blocks not working
+
 ## Overview
 
 BlockHunt is a hide-and-seek style minigame where players can hide as various blocks within the Minecraft world and try to avoid being found by the seekers. It's a great way to add some excitement and variety to your Minecraft server.
