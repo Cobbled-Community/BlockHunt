@@ -2,15 +2,15 @@ package com.github.voxxin.blockhunt.game.util;
 
 import com.github.voxxin.blockhunt.BlockHunt;
 import com.github.voxxin.blockhunt.game.util.ext.WrittenBookItemExt;
-import net.minecraft.block.entity.LecternBlockEntity;
-import net.minecraft.client.gui.screen.ingame.BookScreen;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.item.WrittenBookItem;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.Identifier;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.world.level.block.entity.LecternBlockEntity;
+import net.minecraft.client.gui.screens.inventory.BookViewScreen;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.WrittenBookItem;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.resources.Identifier;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -21,7 +21,7 @@ public class BlockHuntAnimation {
     public final Identifier animationName;
     private ArrayList<BlockHuntAnimationPoints> frames = new ArrayList<>();
     private BlockHuntAnimationPoints animationPlayPoint;
-    private World world;
+    private Level world;
     public Settings settings;
     private boolean finishedAnimation = false;
     private int ticks = 0;
@@ -43,7 +43,7 @@ public class BlockHuntAnimation {
         this.settings = new Settings(this.animationName, settingsPoint, null);
     }
 
-    public void setWorld(World world) {
+    public void setWorld(Level world) {
         this.world = world;
     }
 
@@ -63,8 +63,8 @@ public class BlockHuntAnimation {
             finishedAnimation = true;
             return;
         }
-        ActionResult returnVal = frames.get(animationIndex).applyBlocksInFrame(animationPlayPoint, world);
-        if (!returnVal.isAccepted()) BlockHunt.LOGGER.error("Failed to apply animation frame " + animationIndex + " of animation " + animationName
+        InteractionResult returnVal = frames.get(animationIndex).applyBlocksInFrame(animationPlayPoint, world);
+        if (!returnVal.consumesAction()) BlockHunt.LOGGER.error("Failed to apply animation frame " + animationIndex + " of animation " + animationName
                 + "\n" + " Will be skipping this frame.");
 
         if (settings.loop && animationIndex == frames.size() - 1) {animationIndex = 0; return;}
@@ -90,7 +90,7 @@ public class BlockHuntAnimation {
     public static class Settings {
         private final Identifier animationName;
         private final BlockPos settingsPoint;
-        private World world;
+        private Level world;
         private boolean loop = false;
         private double fps = 1;
 
@@ -98,14 +98,14 @@ public class BlockHuntAnimation {
 
         private boolean parsedValues = false;
 
-        public Settings(Identifier animationName, BlockPos settingsPoint, @Nullable World world) {
+        public Settings(Identifier animationName, BlockPos settingsPoint, @Nullable Level world) {
             this.animationName = animationName;
             this.settingsPoint = settingsPoint;
             this.world = world;
             parseValues();
         }
 
-        public void setWorld(World world) {
+        public void setWorld(Level world) {
             this.world = world;
         }
 

@@ -8,7 +8,7 @@
     "BossBarWidgetMixin",
     "DisplayEntityMixin",
     "ServerPlayerNetworkHandlerMixin",
-    "WorldMixin",
+    "LevelMixin",
     "WrittenBookItemMixin"
   ],
   "injectors": {
