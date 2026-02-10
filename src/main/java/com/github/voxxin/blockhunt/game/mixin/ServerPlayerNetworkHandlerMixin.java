@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ServerCommonPacketListenerImpl.class)
 public class ServerPlayerNetworkHandlerMixin {
 
-    @Inject(at = @At("HEAD"), method = "send*", cancellable = true)
-    public void sendPacket(Packet<?> packet, ChannelFutureListener listener, CallbackInfo ci) {
+    @Inject(at = @At("HEAD"), method = "send(Lnet/minecraft/network/protocol/Packet;)V", cancellable = true)
+    public void Packet(Packet<?> packet, CallbackInfo ci) {
         //noinspection ConstantValue
         if (packet instanceof ClientboundSetEquipmentPacket entityEquipmentUpdateS2CPacket && ((Object) this) instanceof ServerGamePacketListenerImpl handler) {
             int packetID = entityEquipmentUpdateS2CPacket.getEntity();
