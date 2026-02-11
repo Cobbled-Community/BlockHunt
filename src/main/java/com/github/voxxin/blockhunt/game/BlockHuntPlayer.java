@@ -138,6 +138,7 @@ public class BlockHuntPlayer {
             case "seekers" -> {
                 this.player.removeAllEffects();
                 this.player.addEffect(new MobEffectInstance(MobEffects.SPEED, MobEffectInstance.INFINITE_DURATION, 0, false, false));
+                this.player.setHealth(20);
 
                 this.player.getInventory().clearContent();
                 this.player.getInventory().setItem(0, new ItemStack(Items.IRON_SWORD));
@@ -147,16 +148,11 @@ public class BlockHuntPlayer {
                 this.player.setItemSlot(EquipmentSlot.HEAD, itemWName(Items.CHAINMAIL_HELMET, Component.nullToEmpty("§f§lHeavy Helmet")));
             }
             case "hiders" -> {
-                this.player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, MobEffectInstance.INFINITE_DURATION, 2, false, false));
                 this.player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, MobEffectInstance.INFINITE_DURATION, 0, false, false));
-
+                this.player.setHealth(8);
 
                 this.player.getInventory().clearContent();
-                this.player.getInventory().setItem(0, new ItemStack(Items.STONE_SWORD));
-                this.player.setItemSlot(EquipmentSlot.FEET, itemWName(Items.LEATHER_BOOTS, Component.nullToEmpty("§f§lSneaky Boots")));
-                this.player.setItemSlot(EquipmentSlot.LEGS, itemWName(Items.LEATHER_LEGGINGS, Component.nullToEmpty("§f§lSneaky Pants")));
-                this.player.setItemSlot(EquipmentSlot.CHEST, itemWName(Items.LEATHER_CHESTPLATE, Component.nullToEmpty("§f§lSneaky Chestplate")));
-                this.player.setItemSlot(EquipmentSlot.HEAD, itemWName(Items.LEATHER_HELMET, Component.nullToEmpty("§f§lSneaky Helmet")));
+                this.player.getInventory().setItem(0, new ItemStack(Items.WOODEN_SWORD));
             }
         }
 
